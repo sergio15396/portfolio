@@ -6,7 +6,8 @@
   /* ---------- Texto que se escribe solo bajo el nombre ---------- */
   const typed = document.querySelector('.typed-word');
   if (typed && !reduceMotion) {
-    const words = ['frontend', 'backend', 'full-stack'];
+    // Las palabras vienen del HTML (data-words), así sirven para la versión en español y en inglés
+    const words = (typed.closest('.typed').dataset.words || 'frontend,backend,full-stack').split(',');
     let w = 0, i = words[0].length, deleting = true;
     const tick = () => {
       typed.textContent = words[w].slice(0, i);
