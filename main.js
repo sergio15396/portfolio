@@ -150,6 +150,22 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
+  /* ---------- Menú móvil ---------- */
+  const menuBtn = document.querySelector('.menu-toggle');
+  if (menuBtn) {
+    const bar = document.querySelector('.topbar');
+    const en = document.documentElement.lang === 'en';
+    const labels = en ? ['Open menu', 'Close menu'] : ['Abrir menú', 'Cerrar menú'];
+    const setMenu = open => {
+      bar.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', labels[open ? 1 : 0]);
+    };
+    menuBtn.addEventListener('click', () => setMenu(!bar.classList.contains('menu-open')));
+    document.querySelectorAll('#site-nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  }
+
   /* ---------- Año del pie ---------- */
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
