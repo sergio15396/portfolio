@@ -266,7 +266,8 @@ a { color: inherit; }
 .project .stack { margin-bottom: 8px; }
 .p-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1.5px solid currentColor; border-radius: 999px; font-weight: 600; font-size: .9rem; text-decoration: none; transition: background .25s, color .25s, border-color .25s; }
 .p-btn svg { width: 15px; height: 15px; fill: currentColor; }
-.p-note { margin-left: auto; font-size: .85rem; color: var(--pencil); }
+.p-note { margin: auto 0 0; text-align: right; font-size: .85rem; color: var(--pencil); }
+.p-note + .links { margin-top: 0; }
 
 .line::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); transform-origin: left; }
 
